@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7f6ef">
+<title>岐黄溯源 · 中医古籍研读台</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect x='2' y='2' width='36' height='36' rx='6' fill='%23a74430'/%3E%3Ctext y='30' x='5' font-size='30' fill='white'%3E源%3C/text%3E%3C/svg%3E">
+<script defer src="samples.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header><div class="wrap row">
+<div class="brand"><svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect width="40" height="40" rx="8" fill="#18594e"/><g stroke="#fffbef" stroke-width="1.6" stroke-linejoin="round"><path d="M7 10q7 0 13 4 6-4 13-4v19q-7 0-13 3-6-3-13-3ZM20 14v18M11 15v10l5 1V16m8 0v10l5-1V15"/></g></svg>岐黄溯源</div>
+<span class="project">弘毅杯 · 赛题二</span>
+<nav><button id="info" data-icon="info">项目说明</button><a href="https://github.com/1987asa/hongyi-tcm-demo" target="_blank" rel="noopener" data-icon="code">GitHub</a></nav>
+</div></header>
+<main>
+<section class="hero"><div class="wrap"><h1>中医古籍研读台<span>演示</span></h1><p>对照古籍书影，查证原文，探索方剂与药物的关联。</p></div></section>
+<div class="wrap spread">
+<section class="card reader" aria-label="古籍书影">
+<div class="bar row">
+<div class="selector"><span data-icon="book"></span><select aria-label="选择古籍" id="choose"></select><span data-icon="down"></span></div>
+<div class="pager"><button data-icon="left" title="上一个样本" id="prev"></button><span id="number"></span><button data-icon="right" title="下一个样本" id="next"></button></div>
+</div>
+<div class="canvas" id="viewer">
+<div class="scroll"><div class="sheet"><img alt="" id="scan" draggable="false"><div id="boxes"></div></div></div>
+<div class="tools">
+<button id="out" title="缩小" data-icon="minus"></button><button id="fit" title="恢复原始比例">100%</button><button id="in" title="放大" data-icon="plus"></button>
+<button id="expand" title="全屏看图" data-icon="expand"></button>
+</div>
+</div>
+<div class="row caption"><button id="highlight" aria-pressed="true"><i></i>原文定位</button><a id="origin" target="_blank" rel="noopener">维基共享资源<span data-icon="external"></span></a></div>
+</section>
+<section class="card study" aria-label="研读工具">
+<div class="tabs">
+<button data-icon="chat" data-id="ask" aria-pressed="true">溯源问答</button>
+<button data-icon="scan" data-id="text" aria-pressed="false">文字识别</button>
+<button data-icon="graph" data-id="graph" aria-pressed="false">知识图谱</button>
+</div>
+<section id="ask" class="pane">
+<div id="result" aria-live="polite"></div>
+<div class="suggest"><div class="row"><span>试试这些问题</span><button id="rotate" data-icon="rotate">换一组</button></div><div id="questions"></div></div>
+<form id="search"><input id="query" autocomplete="off" aria-label="在本页提问或检索" placeholder="输入本页方名、药名或原文片段…" maxlength="80" required><button data-icon="send" title="提交查询"></button></form>
+</section>
+<section id="text" class="pane" hidden>
+<div class="row"><div class="switch"><button id="raw">OCR 原文</button><button id="ref">参考转录</button></div><button id="copy" data-icon="copy">复制</button></div>
+<p class="note" id="hint"></p><div id="transcript" tabindex="0"></div>
+</section>
+<section id="graph" class="pane" hidden>
+<div class="row"><label for="formula">本页方剂</label><select id="formula"></select></div>
+<div id="network"></div><div id="detail" aria-live="polite"></div>
+<p class="note">依据参考转录整理，点击药名可核对出处。</p>
+</section>
+</section>
+</div>
+</main>
+<footer class="wrap row"><span data-icon="shield">仅供古籍文献研究与技术演示，不作诊疗依据。</span><span>3 页样本 · 离线演示</span></footer>
+<dialog id="about"><div class="row"><h2>关于岐黄溯源</h2><button data-icon="close" title="关闭" id="dismiss"></button></div>
+<p>本项目将中医古籍书影转为可检索的文本，再将方剂、药物和问答结果关联到原文。</p>
+<h3>如何体验</h3>
+<p>选择一本古籍，在「溯源问答」点击示例题。点「查看原文」可放大对应书影。在「文字识别」对比模型输出和参考转录，在「知识图谱」选择方剂并点击药名。</p>
+<h3>数据与边界</h3>
+<p>书影选自维基共享资源，页码按源 PDF 计。示例问答回放项目 r3.1 测试结果，保留拒答和部分回答。文字识别展示 DocSAM 与 TongGuOCR 的原始输出，问答使用过双引擎处理的文本，二者可能有差异。</p>
+<p>图谱、原图标框及引文根据参考转录整理，可能存在误读。自由输入支持本页关键词、示例问题和部分方药查询。所有交互都在浏览器内完成，不上传数据，也不运行在线模型。</p>
+</dialog>
+<dialog id="lightbox" aria-label="放大书影"></dialog>
+<noscript>请启用 JavaScript 体验互动演示。</noscript>
+</body>
+</html>
